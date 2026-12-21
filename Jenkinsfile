@@ -1,26 +1,25 @@
-node {
-    def appDir = '/var/www/nextjs-app'
+node{
+    def appDir = '/var/www/nextjs.app'
 
-    stage('Clean Workspace'){
-        echo 'Cleaning Jenkins Workspace'
+    stage('clean workspace'){
+        echo 'cleaning jenkins workspace'
         deleteDir()
-    }
-
-    stage('Clone Repo'){
-        echo 'Cloning the repo'
+        }
+    stage('clone repo'){
+        echo 'cloning the repo'
         git(
             branch: 'main',
-            url: 'https://github.com/farzeen-ali/CICD-Jenkins-AWS'
+            url:'https://github.com/Akash555-Ajith/CI-CD-jenkins-AWS.git'
         )
     }
-
     stage('Deploy to EC2'){
         echo 'Deploying to EC2'
         sh """
             sudo mkdir -p ${appDir}
-            sudo chown -R jenkins:jenkins ${appDir}
+            sudo chowm -R 
+            jenkins:jenkins ${appDir}
 
-            rsync -av --delete --exclude='.git' --exclude='node_modules' ./ ${appDir}
+            rsync -av --delete --exclude='.git' --exclude='node_modules' ./${appDir}
 
             cd ${appDir}
             sudo npm install
@@ -28,5 +27,5 @@ node {
             sudo fuser -k 3000/tcp || true
             npm run start
         """
-    }
+    }    
 }
