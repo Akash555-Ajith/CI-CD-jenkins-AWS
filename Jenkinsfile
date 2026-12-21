@@ -16,7 +16,7 @@ node{
         echo 'Deploying to EC2'
         sh """
             sudo mkdir -p ${appDir}
-            sudo chowm -R 
+            sudo chown -R 
             jenkins:jenkins ${appDir}
 
             rsync -av --delete --exclude='.git' --exclude='node_modules' ./${appDir}
